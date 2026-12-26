@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Taylor",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 1,
+  "lineDuration": 5,
+  "pauseBetweenLines": 4,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Chop! Chop! Get me over to {destination}!!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "THESE FABRICS ARE PRICELESS, DO TAKE CARE!",
+      "ARE MIMES BLIND??!"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "You could never afford these silks as a mime, it's just fact.",
+    "I hope you get to buy new clothes with your new immigrant money."
+  ],
+  "linesAtFavor25": [
+    "You look like you think a red poppy would fix your fashion crimes.",
+    "Whatever..."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "These fabrics are too good for a mime like yourself! Hmph!",
+      "I turn my nose up from your fashion nightmare situation! What a mess you are!"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Stripes are nice but, on you it makes you look fat.",
+      "Stripes are just factually better when it's colorful.\nBlack and white is drab."
+    ]
+  }
+}

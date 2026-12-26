@@ -1,0 +1,47 @@
+{
+  "npcDisplayName": "Sue",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 1,
+  "lineDuration": 4,
+  "pauseBetweenLines": 2,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": true,
+    "pixelated": false
+  },
+  "pickupRequest": "Order up! Table '{destination}'!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "MY SANDWICH!!!",
+      "A-A C-CAN'T YOU NOT FEEL THE TURBULENCE?"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "I place my trust on ya, that you'll take me to where I have to go!",
+    "How do mimes eat? Do you all have fake tables you imagine- or is it that you- eat on a table?"
+  ],
+  "linesAtFavor25": [
+    "Is gum more mime-like or Clown-like?\nIf you think about it, gum is more *mime* I feel- er I like gum.",
+    "Actually, as you're a mime, do you have taste buds?\nApologies! GENUINE QUESTION!"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Is imagining flavor for you the same as tasting?",
+      "What's the kind of spices- right. You can't really answer, mann."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": []
+  }
+}

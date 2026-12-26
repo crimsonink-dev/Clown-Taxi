@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Sleep Miser",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 4,
+  "lineDuration": 4,
+  "pauseBetweenLines": 5,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "I'm bored so take me over to {destination}!!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "AHH!\n... Honkkk Shhoooo",
+      "AHH!\nThatt mustt off beenn aa nightmaree..."
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "Iss thatt.... aree youu aa Pierrott?",
+    "ZZzzz... Honnnkk shoooo..."
+  ],
+  "linesAtFavor25": [
+    "...Cloudss aree soo...\nComfyy...",
+    "II can'tt waitt... too goo too bedd..."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Sleepingg inside cars sounds- ...",
+      "ZZzzzzz....."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Youu Shouldd Sleepp whenn you...\nYAWNN... Needd too...",
+      "...Suchh aa noiseyy dayy...\nAtleastt you'ree quiteer thenn everyonee..."
+    ]
+  }
+}
