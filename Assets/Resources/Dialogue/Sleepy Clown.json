@@ -12,7 +12,7 @@
     "bouncy": false,
     "pixelated": false
   },
-  "pickupRequest": "I'm bored so take me over to {destination}!!",
+  "pickupRequest": "mmmm... takee mee too... {destination}",
   "accidentComments": {
     "enabled": true,
     "lines": [
