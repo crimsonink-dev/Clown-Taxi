@@ -53,7 +53,7 @@ namespace ClownTaxi.Runtime
         };
 
         private float Scale => Application.isPlaying ? GameMenu.UiTextScale : 1f;
-        private float Pixel => Mathf.Max(1f, fontSize * Scale / 7f);
+        private float Pixel => Mathf.Max(1f, fontSize * Scale * 0.65f / 7f);
         private float Motion => presentation == null || GameMenu.ReduceDialogueMotion ? 0f : Mathf.Max(0f, presentation.motionAmount);
 
         private void Update()
@@ -147,6 +147,7 @@ namespace ClownTaxi.Runtime
             float height = rows.Count * Pixel * 10f + Motion * 4f;
             int vertical = (int)alignment / 3;
             float top = vertical == 0 ? rect.yMax : vertical == 1 ? rect.center.y + height * 0.5f : rect.yMin + height;
+            top = Mathf.Min(top, rect.yMax);
             int index = 0;
             for (int row = 0; row < rows.Count; row++)
             {

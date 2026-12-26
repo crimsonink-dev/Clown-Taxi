@@ -1,0 +1,51 @@
+{
+  "npcDisplayName": "Sparkle",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 4,
+  "lineDuration": 6,
+  "pauseBetweenLines": 6,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "um... To {destination} please...",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "AAAAA!!",
+      "oh my god, oh my god."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "...So... What are you doing all the way in Clown City?",
+    "...",
+    "...Hi... erm..."
+  ],
+  "linesAtFavor25": [
+    "...I like your car, it's really fun looking...!",
+    "I can appreciate the color of your car... It's not so attention-grabby..."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "...Um... I heard you can see in black and white? that sounds scary... or sad maybe...",
+      "At least you can see the stars when it's black and white..."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Oh hello...! there, you've been here for a while, I really thought you were just visiting... sorry...",
+      "I hope the stars come out this night..."
+    ]
+  }
+}

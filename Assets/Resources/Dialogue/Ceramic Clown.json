@@ -1,0 +1,51 @@
+{
+  "npcDisplayName": "Humorenne",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 6,
+  "pauseBetweenLines": 3,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": true
+  },
+  "pickupRequest": "hello. To {destination}, thanks. -Yes Jolly I know!-.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "EEK!\n... Where do you work at? Just asking to write up something.",
+      "do know, I know your license plate."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "Excuse me. Can you roll down the win- It's not rollable?\nHow odd.",
+    "[RING RING] Oh dear. [RING RING]\nOf course Jolly, I- Yes, I know. I'll call you back.",
+    "[RING RING] sigh. Hello? Sure. [CLICK]"
+  ],
+  "linesAtFavor25": [
+    "Best place you've visited?\nAh yes... The silent type.",
+    "[RING RING]\n[CLICK] you know, you don't have to pick up every phone call. Let some people wait on you."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Mind your own business please.",
+      "Are you trying to sell me something? No thanks."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I am fragile and ceramic, yes.\nBut, that shouldn't stop one from being independent.",
+      "Why are you walking around when you have a hefty car to use?"
+    ]
+  }
+}

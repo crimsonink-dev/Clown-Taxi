@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Tom",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 8,
+  "pauseBetweenLines": 3,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "In a coil I am, my tomatoes might spoil, I need to head over to the destination {destination}'s location.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "Jolly Golly!",
+      "AAH! My Tomatoes are in a tornado!!"
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "The route to the root of the pursuit of happiness!",
+    "Oh, how silent it is to commute with the mute."
+  ],
+  "linesAtFavor25": [
+    "Did you know a tomato is a fruit? How astute!",
+    "belief in the brief leaf, what a relief to see it appear."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Whoa hello moe!",
+      "today they may say it might sprout some fine *tomatoes* today!"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Say, why not employ and enjoy your freedom to drive around?",
+      "Youngster, be attentive of the dumpster clusters. a minute to loot."
+    ]
+  }
+}
