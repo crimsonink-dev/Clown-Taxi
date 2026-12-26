@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Jack 'n Box Clown",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 5,
+  "pauseBetweenLines": 4,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": true,
+    "pixelated": false
+  },
+  "pickupRequest": "I'm bored so take me over to {destination}!!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "I'm shaking around back he-er-er-ere!!",
+      "You've gotta watch the road boy!"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "Hello young lad! You seem quite new here, so I wish you have a good time around here",
+    "What's Mime City like? -Right, right, I forgot Mimefolk can't speak, my apologies."
+  ],
+  "linesAtFavor25": [
+    "You seem content about your job! I hope life is holding up well for you",
+    "I'm going around to have some fun honestly. It's quite a bore these days."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Nice to see you visiting Clown City!",
+      "Be careful of some folks around here, they are quite - reactionary"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Oh! Fancy seeing you around, you look quite dapper",
+      "I hope today you have a grand ol' time around in Clown City!"
+    ]
+  }
+}

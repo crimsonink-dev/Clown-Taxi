@@ -1,0 +1,53 @@
+{
+  "npcDisplayName": "Pie Clown",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 5,
+  "pauseBetweenLines": 2,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Deliver me to {destination}",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "MY PIES!",
+      "These pies aren't built for accidents!",
+      "OH MY! The crumbs are everywhere!"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "Oh! Just heading over to the... Event!",
+    "Pie shouldn't go cold you know? I know you can imagine it, Mr. ... Driver?"
+  ],
+  "linesAtFavor25": [
+    "Thank you for driving me over, you remind me of my mime friends over the PIE community event",
+    "Do you have flavours over at Mime City? Or is that, you know... Imagined?"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Hm... Do you enjoy pie?",
+      "I think of how colorful this place is! My pie isn't saturated enough you see?",
+      "What kind of person doesn't like pie?"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I enjoy pie, I assume it's quite clear though.",
+      "Pie is quite a delicacy, is it not?",
+      "Is it true you cannot taste much?"
+    ]
+  }
+}

@@ -31,6 +31,7 @@ namespace ClownTaxi.Runtime
         [SerializeField] private FirstPersonPlayer player;
         [SerializeField] private RectTransform safeArea;
         [SerializeField, Range(0.5f, 1f)] private float dialogueScale = 0.85f;
+        [SerializeField] private float dialogueTextOffset = 40f;
         [SerializeField, Range(0.3f, 1f)] private float balloonScale = 0.6f;
         [SerializeField] private Vector2 balloonPosition = new Vector2(0.925f, 0.17f);
         public List<View> Views => views;
@@ -58,6 +59,8 @@ namespace ClownTaxi.Runtime
                     continue;
                 if (view.surface == Surface.Passenger || view.surface == Surface.Conversation || view.surface == Surface.Request)
                     view.root.transform.localScale *= dialogueScale;
+                if ((view.surface == Surface.Passenger || view.surface == Surface.Conversation) && view.value != null)
+                    view.value.rectTransform.anchoredPosition += Vector2.down * dialogueTextOffset;
                 if (view.surface == Surface.Dispatch)
                 {
                     Transform title = view.root.transform.Find("Title");

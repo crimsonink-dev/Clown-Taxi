@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Puppet Clown",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 4,
+  "pauseBetweenLines": 3,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "I WANT TO GO TO {destination}!!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "WATCH IT, YOU HAVE EYES DON'T YOU?",
+      "Eek!!\nDON'T FRIGHTEN THE LITTLE LADY PAL!"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "WHY IS THERE A CLOWN WANNA-BE OVER THERE?\nDon't say such things Sock!",
+    "HOW FUNNY, A GREY CAR FOR A MIME!! HAHA!!\nSock don't be so loud..."
+  ],
+  "linesAtFavor25": [
+    "YOU SEEM LIKE SUCH A FUNNY MAN, MR. DRIVER\nIs he?",
+    "I think you're very kind Mr. Driver...\nHA-HA!! NUH UH!!"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Don't mind my puppet... He's loud for no reason...",
+      "WHAT ARE YOU LOOKING AT?"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Sock wants to go around and have fun! So I'm really excited!\nFUN FUN FUN!!",
+      "WHAT YOU LOOKING AT MIME-BOY?\nThat's a man?"
+    ]
+  }
+}
