@@ -42,6 +42,9 @@
   "friendlyDialogue": {
     "normalInteraction": true,
     "delivery": false,
-    "lines": []
+    "lines": [
+      "I wonder how lively mime cuisine is!",
+      "Clown City's food is nice and all but, I cannot wait to eat some mimefolk food someday!"
+    ]
   }
 }
