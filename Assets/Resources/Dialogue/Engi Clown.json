@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Edna",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 6,
+  "pauseBetweenLines": 2,
+  "loop": false,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": true,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Tsk. Get me to {destination}.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "WHAT? ARE YOU TRYING TO KILL ME???",
+      "YOU ARE A COMPLETE BUFFOON!"
+    ],
+    "duration": 3,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "Tsk. people like you are what make this city what it is now.",
+    "After you're done with whatever this is to you.\nGo back where you're from."
+  ],
+  "linesAtFavor25": [
+    "All you people do is come over here and take our jobs. Get out of here.",
+    "So, when you plan to return back home, ay?"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Go away from me.",
+      "Don't you have some respect for this city?"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Why don't you masquerade as one of us huh?",
+      "What is wrong with you? Go away."
+    ]
+  }
+}

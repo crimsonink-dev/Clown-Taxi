@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Zany",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 6,
+  "pauseBetweenLines": 6,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Aye, over to {destination}",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "OH!\nThat was at least a fun scare.",
+      "Kid! Keep your eyes forward, will ya?"
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 0
+  },
+  "lines": [
+    "ah. Today is nice at the most least.",
+    "hm... You don't seem the type to smoke."
+  ],
+  "linesAtFavor25": [
+    "Cupcakes are a specialty that I've grown to know, but take it from me, do more in your life.",
+    "You are a very smart young man, don't get yourself into any trouble."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "How do you take this place? Do you like it?",
+      "What's up? Muffin Much."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I hope you aren't sleeping in your car.",
+      "Sprinkle a bit of hope in your life will ya."
+    ]
+  }
+}

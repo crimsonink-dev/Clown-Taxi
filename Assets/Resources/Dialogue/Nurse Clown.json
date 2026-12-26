@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Harley",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 5,
+  "pauseBetweenLines": 2,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Towards {destination}, please.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "This large vial of blood is for a universal receiver, it cannot be tampered with thank you.",
+      "Do not kid with me whilst you're driving. Thank you."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "Is mime blood technically grey or gray?",
+    "You know, I never really got to learn much about mimes' anatomy in nursing school."
+  ],
+  "linesAtFavor25": [
+    "Is your nose a natural red or do mimes partake in 'makeup'?",
+    "What a funny coincidence it'd be if you were a universal donor whilst I'm here."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Is your pain tolerance lower?",
+      "How bad are needle pricks in Mime City?"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I quite imagine that mimes like red lollipops. After all, you all are such big fans of 'red'.",
+      "Do mimes scream? Or are your throats unable to produce such a loud sound?"
+    ]
+  }
+}

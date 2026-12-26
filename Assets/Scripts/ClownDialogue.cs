@@ -21,7 +21,7 @@ namespace ClownTaxi.Runtime
             foreach (PassengerNpc npc in Object.FindObjectsByType<PassengerNpc>(FindObjectsInactive.Include))
                 foreach (TextAsset file in files)
                 {
-                    if (!npc.name.Contains(file.name))
+                    if (!npc.name.EndsWith(" " + file.name))
                         continue;
                     foreach (NpcInteraction interaction in npc.GetComponentsInChildren<NpcInteraction>(true))
                         JsonUtility.FromJsonOverwrite(file.text, interaction);
