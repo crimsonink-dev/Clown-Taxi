@@ -11,6 +11,7 @@ namespace ClownTaxi.Runtime
         private float lastScale = -1f;
         private bool lastReducedMotion;
         private readonly TextGenerator generator = new TextGenerator();
+        private bool generating;
         public override Texture mainTexture => presentation != null && presentation.font != null ? presentation.font.material.mainTexture : base.mainTexture;
         public DialoguePresentation Presentation
         {
@@ -119,12 +120,21 @@ namespace ClownTaxi.Runtime
             return offset;
         }
 
+        private void Generate(string content, TextGenerationSettings settings)
+        {
+            generating = true;
+            generator.Invalidate();
+            generator.Populate(content, settings);
+            generating = false;
+        }
+
         protected override void OnPopulateMesh(VertexHelper helper)
         {
+            if (generating) return;
             if (font == null) { helper.Clear(); return; }
             if (presentation == null || !presentation.pixelated)
             {
-                generator.Populate(text, Settings(rectTransform.rect.size));
+                Generate(text, Settings(rectTransform.rect.size));
                 helper.Clear();
                 IList<UIVertex> vertices = generator.verts;
                 Vector2 rounding = PixelAdjustPoint(Vector2.zero);
@@ -165,7 +175,7 @@ namespace ClownTaxi.Runtime
                         TextGenerationSettings settings = Settings(new Vector2(Pixel * 6f, Pixel * 10f));
                         settings.textAnchor = TextAnchor.UpperLeft;
                         settings.pivot = new Vector2(0f, 1f);
-                        generator.Populate(line[col].ToString(), settings);
+                        Generate(line[col].ToString(), settings);
                         for (int v = 0; v + 3 < generator.verts.Count; v += 4)
                         {
                             UIVertex[] quad = new UIVertex[4];
