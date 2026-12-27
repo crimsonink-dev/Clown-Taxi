@@ -9,35 +9,37 @@ namespace ClownTaxi.Runtime
     [AddComponentMenu("Clown Taxi/Game Audio")]
     public sealed class GameAudio : MonoBehaviour
     {
+        [System.Serializable]
+        private struct Sound
+        {
+            public AudioClip clip;
+            [Range(0f, 1f)] public float volume;
+        }
+
         [Header("Music")]
-        [SerializeField] private AudioClip menuMusic;
-        [SerializeField] private AudioClip drivingMusic;
-        [SerializeField] private AudioClip shopMusic;
-        [SerializeField, Range(0f, 1f)] private float musicVolume = 0.25f;
-        [SerializeField, Min(0.1f)] private float musicFadeSpeed = 1.5f;
+        [SerializeField] private Sound menuMusic;
+        [SerializeField] private Sound drivingMusic;
+        [SerializeField] private Sound shopMusic;
+        [SerializeField, Range(0f, 1f)] private float musicWhileTalking = 0.5f;
+        [SerializeField, Min(0.1f)] private float musicFadeSpeed = 1f;
 
         [Header("Taxi")]
-        [SerializeField] private AudioClip engineLoop;
-        [SerializeField, Range(0f, 1f)] private float engineVolume = 0.35f;
+        [SerializeField] private Sound engineLoop;
         [SerializeField] private float engineIdlePitch = 0.8f;
         [SerializeField] private float engineFastPitch = 1.5f;
-        [SerializeField] private AudioClip doorClip;
+        [SerializeField] private Sound door;
 
-        [Header("Buttons")]
-        [SerializeField] private AudioClip buttonClip;
-        [SerializeField, Range(0f, 2f)] private float buttonVolume = 0.4f;
-
-        [Header("Events")]
+        [Header("Talking")]
         [Tooltip("One is picked at random when a passenger gets in or an NPC says a line.")]
-        [SerializeField] private AudioClip[] passengerClips;
-        [SerializeField, Range(0f, 1f)] private float talkVolume = 0.35f;
+        [SerializeField] private Sound[] voices;
         [SerializeField, Min(0f)] private float talkSecondsPerLetter = 0.06f;
-        [SerializeField] private AudioClip deliveryClip;
-        [SerializeField] private AudioClip sleepClip;
-        [SerializeField] private AudioClip purchaseClip;
-        [SerializeField] private AudioClip callClip;
-        [SerializeField, Range(0f, 2f)] private float callVolume = 2f;
-        [SerializeField, Range(0f, 1f)] private float effectsVolume = 0.7f;
+
+        [Header("Effects")]
+        [SerializeField] private Sound button;
+        [SerializeField] private Sound purchase;
+        [SerializeField] private Sound call;
+        [SerializeField] private Sound delivery;
+        [SerializeField] private Sound sleep;
 
         private static GameAudio instance;
         private AudioSource music;
@@ -50,6 +52,7 @@ namespace ClownTaxi.Runtime
         private bool wasShopOpen;
         private bool wasSleeping;
         private bool hadNotice;
+        private bool buttonPressed;
         private decimal lastBalance;
         private int lastCallCount;
         private string lastSpokenLine;
@@ -86,8 +89,9 @@ namespace ClownTaxi.Runtime
             music = CreateSource(true);
             engine = CreateSource(true);
             effects = CreateSource(false);
+            effects.volume = 1f;
             voice = CreateSource(false);
-            engine.clip = engineLoop;
+            engine.clip = engineLoop.clip;
         }
 
         private void Start()
@@ -127,7 +131,7 @@ namespace ClownTaxi.Runtime
                     button.onClick.AddListener(PlayButton);
         }
 
-        private void PlayButton() => Play(buttonClip, buttonVolume);
+        private void PlayButton() => buttonPressed = true;
 
         private void Talk(string line)
         {
@@ -135,10 +139,11 @@ namespace ClownTaxi.Runtime
             foreach (char character in line)
                 if (char.IsLetter(character))
                     letters++;
-            if (letters == 0 || passengerClips == null || passengerClips.Length == 0)
+            if (letters == 0 || voices == null || voices.Length == 0)
                 return;
-            voice.clip = passengerClips[Random.Range(0, passengerClips.Length)];
-            voice.volume = talkVolume;
+            Sound sound = voices[Random.Range(0, voices.Length)];
+            voice.clip = sound.clip;
+            voice.volume = sound.volume;
             voice.Play();
             voiceEndTime = Time.unscaledTime + Mathf.Clamp(letters * talkSecondsPerLetter, 0.6f, 5f);
         }
@@ -165,23 +170,23 @@ namespace ClownTaxi.Runtime
 
         private void UpdateMusic()
         {
-            AudioClip wanted = GameMenu.IsShopOpen ? shopMusic : GameMenu.IsPlaying || HasStarted ? drivingMusic : menuMusic;
-            bool switching = music.clip != wanted;
-            music.volume = Mathf.MoveTowards(music.volume, switching ? 0f : musicVolume, musicFadeSpeed * Time.unscaledDeltaTime);
+            Sound wanted = GameMenu.IsShopOpen ? shopMusic : GameMenu.IsPlaying || HasStarted ? drivingMusic : menuMusic;
+            bool switching = music.clip != wanted.clip;
+            music.volume = Mathf.MoveTowards(music.volume, switching ? 0f : wanted.volume * (voice.isPlaying ? musicWhileTalking : 1f), musicFadeSpeed * Time.unscaledDeltaTime);
             if (!switching || music.volume > 0f)
                 return;
-            music.clip = wanted;
-            if (wanted != null)
+            music.clip = wanted.clip;
+            if (wanted.clip != null)
                 music.Play();
         }
 
         private void UpdateEngine()
         {
             TaxiController taxi = TaxiController.Instance;
-            bool running = engineLoop != null && taxi != null && taxi.IsOccupied && GameMenu.IsPlaying && !DayNightSystem.IsResting;
+            bool running = engineLoop.clip != null && taxi != null && taxi.IsOccupied && GameMenu.IsPlaying && !DayNightSystem.IsResting;
             float speed = taxi == null ? 0f : Mathf.Clamp01(Mathf.Abs(taxi.Speed) / Mathf.Max(1f, taxi.CruiseSpeed));
             engine.pitch = Mathf.Lerp(engineIdlePitch, engineFastPitch, speed);
-            engine.volume = Mathf.MoveTowards(engine.volume, running ? engineVolume * Mathf.Lerp(0.5f, 1f, speed) : 0f, 2f * Time.unscaledDeltaTime);
+            engine.volume = Mathf.MoveTowards(engine.volume, running ? engineLoop.volume * Mathf.Lerp(0.5f, 1f, speed) : 0f, 2f * Time.unscaledDeltaTime);
             if (running && !engine.isPlaying)
                 engine.Play();
             else if (!running && engine.isPlaying && engine.volume <= 0f)
@@ -192,7 +197,7 @@ namespace ClownTaxi.Runtime
         {
             TaxiController taxi = TaxiController.Instance;
             if (taxi != null && taxi.IsOccupied != wasOccupied && !DayNightSystem.IsResting)
-                Play(doorClip);
+                Play(door);
             if (taxi != null && taxi.HasPassenger && !hadPassenger)
                 Talk("Take me to the destination please");
             string line = SpokenLine;
@@ -201,13 +206,16 @@ namespace ClownTaxi.Runtime
             else if (string.IsNullOrEmpty(line) && !string.IsNullOrEmpty(lastSpokenLine))
                 voiceEndTime = 0f;
             if (HasDeliveryNotice && !hadNotice)
-                Play(deliveryClip);
+                Play(delivery);
             if (DayNightSystem.IsResting && !wasSleeping)
-                Play(sleepClip);
-            if (GameMenu.IsShopOpen && wasShopOpen && Balance < lastBalance)
-                Play(purchaseClip);
+                Play(sleep);
+            else if (wasShopOpen && Balance < lastBalance)
+                Play(purchase);
+            else if (buttonPressed)
+                Play(button);
+            buttonPressed = false;
             if (GameMenu.IsPlaying && !DayNightSystem.IsResting && PassengerNpc.CallCount > lastCallCount)
-                Play(callClip, callVolume);
+                Play(call);
         }
 
         private void ReadState()
@@ -227,12 +235,10 @@ namespace ClownTaxi.Runtime
         private static bool HasDeliveryNotice => DeliveryManager.Instance != null && !string.IsNullOrEmpty(DeliveryManager.Instance.DeliveryNotice);
         private static decimal Balance => BalanceAccount.Instance == null ? 0m : BalanceAccount.Instance.Balance;
 
-        private void Play(AudioClip clip, float volume = 1f)
+        private void Play(Sound sound)
         {
-            if (clip == null)
-                return;
-            effects.volume = effectsVolume;
-            effects.PlayOneShot(clip, volume);
+            if (sound.clip != null)
+                effects.PlayOneShot(sound.clip, sound.volume);
         }
 
         private void OnDestroy()

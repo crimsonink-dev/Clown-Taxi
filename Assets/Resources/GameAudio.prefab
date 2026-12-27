@@ -44,27 +44,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50cfea4eb4ecd00488d7da5f70e48780, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClownTaxi.Runtime.GameAudio
-  menuMusic: {fileID: 8300000, guid: acb9582bd5913f04f8f082a3139d099e, type: 3}
-  drivingMusic: {fileID: 8300000, guid: e06fa91fa41244448a256f080ba0c413, type: 3}
-  shopMusic: {fileID: 8300000, guid: 4f6f40e197562df4e83119a835441d58, type: 3}
-  musicVolume: 0.25
-  musicFadeSpeed: 1.5
-  engineLoop: {fileID: 8300000, guid: c7b9a91f39a0329418d0e3663b7b031f, type: 3}
-  engineVolume: 0.35
+  menuMusic:
+    clip: {fileID: 8300000, guid: acb9582bd5913f04f8f082a3139d099e, type: 3}
+    volume: 0.48
+  drivingMusic:
+    clip: {fileID: 8300000, guid: e06fa91fa41244448a256f080ba0c413, type: 3}
+    volume: 0.21
+  shopMusic:
+    clip: {fileID: 8300000, guid: 4f6f40e197562df4e83119a835441d58, type: 3}
+    volume: 0.36
+  musicWhileTalking: 0.5
+  musicFadeSpeed: 1
+  engineLoop:
+    clip: {fileID: 8300000, guid: c7b9a91f39a0329418d0e3663b7b031f, type: 3}
+    volume: 0.56
   engineIdlePitch: 0.8
   engineFastPitch: 1.5
-  doorClip: {fileID: 8300000, guid: 4482fdc2ba57b04438b3597e8cd14026, type: 3}
-  buttonClip: {fileID: 8300000, guid: d96a5ca5d3f763d4b850ab3201ecaf83, type: 3}
-  buttonVolume: 0.4
-  passengerClips:
-  - {fileID: 8300000, guid: 281e8cb6e1598df4d9f1f317bb2603aa, type: 3}
-  - {fileID: 8300000, guid: f9b4e8d4cf7855343bd479af5aa8442e, type: 3}
-  - {fileID: 8300000, guid: 7cb63c82970298042ad06414d9b5ab06, type: 3}
-  talkVolume: 0.35
+  door:
+    clip: {fileID: 8300000, guid: 4482fdc2ba57b04438b3597e8cd14026, type: 3}
+    volume: 0.27
+  voices:
+  - clip: {fileID: 8300000, guid: 281e8cb6e1598df4d9f1f317bb2603aa, type: 3}
+    volume: 0.48
+  - clip: {fileID: 8300000, guid: f9b4e8d4cf7855343bd479af5aa8442e, type: 3}
+    volume: 0.4
+  - clip: {fileID: 8300000, guid: 7cb63c82970298042ad06414d9b5ab06, type: 3}
+    volume: 0.48
   talkSecondsPerLetter: 0.06
-  deliveryClip: {fileID: 8300000, guid: ce4b07664e8b4c947af0c2bdfc21fceb, type: 3}
-  sleepClip: {fileID: 8300000, guid: 5869f8b692b17a84090b3193a2751bad, type: 3}
-  purchaseClip: {fileID: 8300000, guid: 9cab1e0b6ac1b1f4dabe7a0b93d41a47, type: 3}
-  callClip: {fileID: 8300000, guid: 565af894e269eb0488f2140942c9fee7, type: 3}
-  callVolume: 2
-  effectsVolume: 0.45
+  button:
+    clip: {fileID: 8300000, guid: d96a5ca5d3f763d4b850ab3201ecaf83, type: 3}
+    volume: 0.3
+  purchase:
+    clip: {fileID: 8300000, guid: 9cab1e0b6ac1b1f4dabe7a0b93d41a47, type: 3}
+    volume: 0.6
+  call:
+    clip: {fileID: 8300000, guid: 565af894e269eb0488f2140942c9fee7, type: 3}
+    volume: 1
+  delivery:
+    clip: {fileID: 8300000, guid: ce4b07664e8b4c947af0c2bdfc21fceb, type: 3}
+    volume: 0.48
+  sleep:
+    clip: {fileID: 8300000, guid: 5869f8b692b17a84090b3193a2751bad, type: 3}
+    volume: 0.43

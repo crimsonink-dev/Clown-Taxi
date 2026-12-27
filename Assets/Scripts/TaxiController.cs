@@ -362,7 +362,7 @@ namespace ClownTaxi.Runtime
                 phase2 += 2f * Mathf.PI * (freq * 1.41f) / sampleRate;
                 float buzz = Mathf.Clamp(Mathf.Sin(phase1) * 2.2f, -0.8f, 0.8f) * 0.55f + Mathf.Sin(phase2) * 0.3f;
                 float breath = (Mathf.PerlinNoise(t * 900f, 1.7f) - 0.5f) * 0.5f;
-                samples[i] = Mathf.Clamp((buzz + breath) * envelope * 0.7f, -1f, 1f);
+                samples[i] = Mathf.Clamp((buzz + breath) * envelope * 0.62f, -1f, 1f);
             }
             generatedMimeClip = AudioClip.Create("MimeHonk", sampleCount, 1, sampleRate, false);
             generatedMimeClip.SetData(samples, 0);
@@ -400,7 +400,7 @@ namespace ClownTaxi.Runtime
                 phase += 2f * Mathf.PI * baseFreq / sampleRate;
                 float reed = Mathf.Sin(phase) * 0.5f + Mathf.Sin(phase * 2f) * 0.32f +
                     Mathf.Sin(phase * 3f) * 0.18f + Mathf.Sin(phase * 4f) * 0.08f;
-                samples[i] = Mathf.Clamp(reed * env * 0.85f, -1f, 1f);
+                samples[i] = Mathf.Clamp(reed * env * 0.58f, -1f, 1f);
             }
             generatedClownClip = AudioClip.Create("ClownHonk", sampleCount, 1, sampleRate, false);
             generatedClownClip.SetData(samples, 0);
