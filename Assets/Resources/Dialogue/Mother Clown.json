@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Merry",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 6,
+  "pauseBetweenLines": 7,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Hey. We are going to {destination}.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "THERE IS A CHILD INSIDE THIS CAR, HAVE SOME DECENCY!",
+      "THIS ISN’T SOME PLANE TURBULANCE. GET YOUR DRIVING IN CHECK!"
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "The route to the root of the pursuit of happiness!",
+    "Oh, how silent it is to commute with the mute."
+  ],
+  "linesAtFavor25": [
+    "Did you know a tomato is a fruit? How astute!",
+    "belief in the brief leaf, what a relief to see it appear."
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Would you please back away?",
+      "Do you mind?"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Do you see that man, sweetheart?\n He is a poor poor driver. He might of not even had a full education either…",
+      "What do you want?"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Wisecracker",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 6,
+  "pauseBetweenLines": 7,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": true,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "A drive over to {destination}. Thanks.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "AAGHH!",
+      "OH MI OH MY!!"
+    ],
+    "duration": 4,
+    "cooldown": 2,
+    "minimumImpactSpeed": 1
+  },
+  "lines": [
+    "What kind of model car is this? Mime-Mecha-obile 96?\n It’s a good model!",
+    "Do you use blinks as a form of communication?"
+  ],
+  "linesAtFavor25": [
+    "Personally, I really like jogging, but now I gotta cab around after so much of it!",
+    "Can you hear your own thoughts? If so, what does your voice sound like in there?"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Personally, I take trips around the alleys and go to them hidden-away clowns in *The Dumps*!",
+      "The Dumps has pretty good deals in my opinion"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "What’s in your mind when you drive?",
+      "You’re the mime driver! Wonderful to meet ya again!"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Fool",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 1,
+  "lineDuration": 6,
+  "pauseBetweenLines": 7,
+  "loop": true,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Um!! Can you get me over to {destination}!! I need to check up on it!!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "MAYBE IM ENDANGERED!!??",
+      "OH!!"
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "I’’m really glad that you were there!!  Or else I’’d be a long jog!!",
+    "Have you seen any DANGER!! Around here at all??"
+  ],
+  "linesAtFavor25": [
+    "I really just want to see everyone safe and sound……",
+    "Do you,, Sorry that was a bad question,, but how do mime warn others about situations if you can’t speak??\n You do Charades?? How Interesting!!"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "What? is someone in danger?? Do tell me!!",
+      "Do you need me for something?? I’m always here for anything!!"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "What’’s wrong?? ",
+      "I hope I do keep EVERYONE safe and well!!"
+    ]
+  }
+}

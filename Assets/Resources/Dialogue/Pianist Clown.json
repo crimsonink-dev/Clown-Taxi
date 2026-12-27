@@ -1,0 +1,50 @@
+{
+  "npcDisplayName": "Humorenne",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 6,
+  "pauseBetweenLines": 3,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": true,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "Hop to, I need to be at {destination} RIGHT THIS INSTANT!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "ARE YOU TRYING TO MESS UP MY HAIR?",
+      "SABOTAGE I SAY! SABOTAGE!!!"
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "Art is important for us Clowns, I don’t expect you’d understand that importance of what I create.",
+    "Mimes cannot understand melodies, All your senses are obscured."
+  ],
+  "linesAtFavor25": [
+    "Do melodies even reach your mind?\nNo bother, don’t try to comprehend it. ",
+    "Do Re Mi Fa Sol La Siiiiiiiii Dooouuu!!!!~"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "you mere plebian, you cannot understand someone like *I*.",
+      "Go. Away. From. Me."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I hope you are able to hear the wonderful songs and music around this City now no?",
+      "Are you to tell me you’ve been hearing music this whole time?\nI thought mime’s can’t hear music."
+    ]
+  }
+}

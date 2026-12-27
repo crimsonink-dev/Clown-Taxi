@@ -9,7 +9,7 @@ namespace ClownTaxi.Runtime
         [SerializeField] private float pickupRadius = 2.2f;
         [SerializeField] private float seatedHeightOffset = 0.55f;
         [SerializeField] private float streetSearchRadius = 35f;
-        [SerializeField] private Color pickupAreaColor = new Color(0.1f, 1f, 0.2f, 0.8f);
+        [SerializeField] private Color pickupAreaColor = new Color(0.5f, 1f, 0.5f, 0.8f);
         [SerializeField] private float walkSpeed = 1.4f;
         [SerializeField] private float requestDelayMin = 8f;
         [SerializeField] private float requestDelayMax = 22f;

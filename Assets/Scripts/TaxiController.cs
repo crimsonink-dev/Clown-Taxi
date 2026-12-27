@@ -55,6 +55,9 @@ namespace ClownTaxi.Runtime
         [SerializeField, Min(0.5f)] private float honkRadius = 3.2f;
         [SerializeField, Min(0)] private int mimeHonkFavorPenalty = 1;
 
+        [SerializeField] ParticleSystem particleSystem;
+        
+
         private Animator rearWindowAnim;
         private Animator gpsBalloonAnim;
 
@@ -209,7 +212,6 @@ namespace ClownTaxi.Runtime
 
             if (FavorManager.Instance != null)
                 Shader.SetGlobalFloat("_FavorTransition", FavorManager.Instance.CurrentFavor);
-            
 
             //FavorManager.Instance.CurrentFavor
 
