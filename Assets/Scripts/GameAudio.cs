@@ -25,6 +25,7 @@ namespace ClownTaxi.Runtime
 
         [Header("Buttons")]
         [SerializeField] private AudioClip buttonClip;
+        [SerializeField, Range(0f, 2f)] private float buttonVolume = 0.4f;
 
         [Header("Events")]
         [Tooltip("One is picked at random when a passenger gets in or an NPC says a line.")]
@@ -32,6 +33,8 @@ namespace ClownTaxi.Runtime
         [SerializeField] private AudioClip deliveryClip;
         [SerializeField] private AudioClip sleepClip;
         [SerializeField] private AudioClip purchaseClip;
+        [SerializeField] private AudioClip callClip;
+        [SerializeField, Range(0f, 2f)] private float callVolume = 2f;
         [SerializeField, Range(0f, 1f)] private float effectsVolume = 0.7f;
 
         private static GameAudio instance;
@@ -44,6 +47,7 @@ namespace ClownTaxi.Runtime
         private bool wasSleeping;
         private bool hadNotice;
         private decimal lastBalance;
+        private int lastCallCount;
         private string lastSpokenLine;
         private float nextButtonScan;
         private readonly HashSet<Button> buttons = new HashSet<Button>();
@@ -117,7 +121,7 @@ namespace ClownTaxi.Runtime
                     button.onClick.AddListener(PlayButton);
         }
 
-        private void PlayButton() => Play(buttonClip);
+        private void PlayButton() => Play(buttonClip, buttonVolume);
 
         private void PlayPassenger()
         {
@@ -177,6 +181,8 @@ namespace ClownTaxi.Runtime
                 Play(sleepClip);
             if (GameMenu.IsShopOpen && wasShopOpen && Balance < lastBalance)
                 Play(purchaseClip);
+            if (GameMenu.IsPlaying && !DayNightSystem.IsResting && PassengerNpc.CallCount > lastCallCount)
+                Play(callClip, callVolume);
         }
 
         private void ReadState()
@@ -188,6 +194,7 @@ namespace ClownTaxi.Runtime
             wasSleeping = DayNightSystem.IsResting;
             hadNotice = HasDeliveryNotice;
             lastBalance = Balance;
+            lastCallCount = PassengerNpc.CallCount;
             lastSpokenLine = SpokenLine;
         }
 
@@ -195,12 +202,12 @@ namespace ClownTaxi.Runtime
         private static bool HasDeliveryNotice => DeliveryManager.Instance != null && !string.IsNullOrEmpty(DeliveryManager.Instance.DeliveryNotice);
         private static decimal Balance => BalanceAccount.Instance == null ? 0m : BalanceAccount.Instance.Balance;
 
-        private void Play(AudioClip clip)
+        private void Play(AudioClip clip, float volume = 1f)
         {
             if (clip == null)
                 return;
             effects.volume = effectsVolume;
-            effects.PlayOneShot(clip);
+            effects.PlayOneShot(clip, volume);
         }
 
         private void OnDestroy()

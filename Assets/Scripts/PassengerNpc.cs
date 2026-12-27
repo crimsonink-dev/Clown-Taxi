@@ -125,6 +125,7 @@ namespace ClownTaxi.Runtime
             Blocked
         }
 
+        public static int CallCount { get; private set; }
         public bool IsCollected => collected;
         public bool WantsPickup => wantsPickup || headingToCurb;
         public bool IsHeadingToCurb => headingToCurb;
@@ -809,6 +810,7 @@ namespace ClownTaxi.Runtime
         {
             headingToCurb = false;
             wantsPickup = true;
+            CallCount++;
             blockedSince = 0f;
             requestEndTime = now + requestDuration;
             if (!pickupRequests.Contains(this))
