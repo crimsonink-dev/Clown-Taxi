@@ -57,9 +57,11 @@ MonoBehaviour:
   buttonClip: {fileID: 8300000, guid: d96a5ca5d3f763d4b850ab3201ecaf83, type: 3}
   buttonVolume: 0.4
   passengerClips:
-  - {fileID: 8300000, guid: a29227299f57c1c47895bb3d6d3cc80b, type: 3}
-  - {fileID: 8300000, guid: 76ecbee8de7f00b4ea92c4e3faf671e7, type: 3}
-  - {fileID: 8300000, guid: 8a4d5585657b0e145849c42d16a28a7d, type: 3}
+  - {fileID: 8300000, guid: 281e8cb6e1598df4d9f1f317bb2603aa, type: 3}
+  - {fileID: 8300000, guid: f9b4e8d4cf7855343bd479af5aa8442e, type: 3}
+  - {fileID: 8300000, guid: 7cb63c82970298042ad06414d9b5ab06, type: 3}
+  talkVolume: 0.35
+  talkSecondsPerLetter: 0.06
   deliveryClip: {fileID: 8300000, guid: ce4b07664e8b4c947af0c2bdfc21fceb, type: 3}
   sleepClip: {fileID: 8300000, guid: 5869f8b692b17a84090b3193a2751bad, type: 3}
   purchaseClip: {fileID: 8300000, guid: 9cab1e0b6ac1b1f4dabe7a0b93d41a47, type: 3}

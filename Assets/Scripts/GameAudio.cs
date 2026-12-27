@@ -30,6 +30,8 @@ namespace ClownTaxi.Runtime
         [Header("Events")]
         [Tooltip("One is picked at random when a passenger gets in or an NPC says a line.")]
         [SerializeField] private AudioClip[] passengerClips;
+        [SerializeField, Range(0f, 1f)] private float talkVolume = 0.35f;
+        [SerializeField, Min(0f)] private float talkSecondsPerLetter = 0.06f;
         [SerializeField] private AudioClip deliveryClip;
         [SerializeField] private AudioClip sleepClip;
         [SerializeField] private AudioClip purchaseClip;
@@ -41,6 +43,8 @@ namespace ClownTaxi.Runtime
         private AudioSource music;
         private AudioSource engine;
         private AudioSource effects;
+        private AudioSource voice;
+        private float voiceEndTime;
         private bool wasOccupied;
         private bool hadPassenger;
         private bool wasShopOpen;
@@ -82,6 +86,7 @@ namespace ClownTaxi.Runtime
             music = CreateSource(true);
             engine = CreateSource(true);
             effects = CreateSource(false);
+            voice = CreateSource(false);
             engine.clip = engineLoop;
         }
 
@@ -105,6 +110,7 @@ namespace ClownTaxi.Runtime
             UpdateMusic();
             UpdateEngine();
             PlayEvents();
+            UpdateVoice();
             ReadState();
             if (Time.unscaledTime >= nextButtonScan && (!GameMenu.IsPlaying || CityMap.IsOpen))
             {
@@ -123,10 +129,27 @@ namespace ClownTaxi.Runtime
 
         private void PlayButton() => Play(buttonClip, buttonVolume);
 
-        private void PlayPassenger()
+        private void Talk(string line)
         {
-            if (passengerClips != null && passengerClips.Length > 0)
-                Play(passengerClips[Random.Range(0, passengerClips.Length)]);
+            int letters = 0;
+            foreach (char character in line)
+                if (char.IsLetter(character))
+                    letters++;
+            if (letters == 0 || passengerClips == null || passengerClips.Length == 0)
+                return;
+            voice.clip = passengerClips[Random.Range(0, passengerClips.Length)];
+            voice.volume = talkVolume;
+            voice.Play();
+            voiceEndTime = Time.unscaledTime + Mathf.Clamp(letters * talkSecondsPerLetter, 0.6f, 5f);
+        }
+
+        private void UpdateVoice()
+        {
+            if (!voice.isPlaying || Time.unscaledTime < voiceEndTime)
+                return;
+            voice.volume = Mathf.MoveTowards(voice.volume, 0f, 3f * Time.unscaledDeltaTime);
+            if (voice.volume <= 0f)
+                voice.Stop();
         }
 
         private static string SpokenLine
@@ -171,10 +194,12 @@ namespace ClownTaxi.Runtime
             if (taxi != null && taxi.IsOccupied != wasOccupied && !DayNightSystem.IsResting)
                 Play(doorClip);
             if (taxi != null && taxi.HasPassenger && !hadPassenger)
-                PlayPassenger();
+                Talk("Take me to the destination please");
             string line = SpokenLine;
             if (!string.IsNullOrEmpty(line) && line != lastSpokenLine)
-                PlayPassenger();
+                Talk(line);
+            else if (string.IsNullOrEmpty(line) && !string.IsNullOrEmpty(lastSpokenLine))
+                voiceEndTime = 0f;
             if (HasDeliveryNotice && !hadNotice)
                 Play(deliveryClip);
             if (DayNightSystem.IsResting && !wasSleeping)
