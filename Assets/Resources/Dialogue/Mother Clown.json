@@ -17,7 +17,7 @@
     "enabled": true,
     "lines": [
       "THERE IS A CHILD INSIDE THIS CAR, HAVE SOME DECENCY!",
-      "THIS ISN’T SOME PLANE TURBULANCE. GET YOUR DRIVING IN CHECK!"
+      "THIS ISN’T SOME PLANE TURBULENCE. GET YOUR DRIVING IN CHECK!"
     ],
     "duration": 6,
     "cooldown": 2,
@@ -43,7 +43,7 @@
     "normalInteraction": true,
     "delivery": false,
     "lines": [
-      "Do you see that man, sweetheart?\n He is a poor poor driver. He might of not even had a full education either…",
+      "Do you see that man, sweetheart?\n He is a poor poor driver. He might not have even had a full education either…",
       "What do you want?"
     ]
   }
