@@ -21,15 +21,15 @@
     ],
     "duration": 6,
     "cooldown": 2,
-    "minimumImpactSpeed": 2
+    "minimumImpactSpeed": 0
   },
   "lines": [
-    "The route to the root of the pursuit of happiness!",
-    "Oh, how silent it is to commute with the mute."
+    "-mama... I want-\nNo sweetheart, that’s not something you ever want.",
+    "The displeasure is mine."
   ],
   "linesAtFavor25": [
-    "Did you know a tomato is a fruit? How astute!",
-    "belief in the brief leaf, what a relief to see it appear."
+    "-mama... Can I?-\nNo dear.",
+    "Any toys to entertain my kid here?"
   ],
   "defaultDialogue": {
     "normalInteraction": true,
