@@ -1,0 +1,51 @@
+{
+  "npcDisplayName": "Peace",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 5,
+  "lineDuration": 5,
+  "pauseBetweenLines": 7,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": true,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "YO! GET ME TO {destination}.",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "WOW, YOU MAD??",
+      "CHECKS OUT FOR A MIME.",
+      "..."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "Oh WOOWWW, You are such a ugly fellow around here, WOW.",
+    "DAMNN, never in my life did I expect to see a colorblind dummy today, but here I am."
+  ],
+  "linesAtFavor25": [
+    "[ VOICE NOTING ] ~Omg Merry this guy is so stereotypical, LIKE HE’S DOING IT- IM NOT JOKING!~",
+    "GENUINELY, your ugly face never fails to make me feel better about my face, HEH!"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "OH MY GOD, its a mime. \n HAH, that’s a good one.",
+      "Rub off that makeup, you can’t actually be a mime around HERE."
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "Rub off that makeup, you can’t actually be a mime around HERE.",
+      "Mann, you not gonna lie are giving clown larper.\n Get outta here."
+    ]
+  }
+}

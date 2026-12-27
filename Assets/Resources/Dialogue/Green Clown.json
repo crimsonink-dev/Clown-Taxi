@@ -1,0 +1,51 @@
+{
+  "npcDisplayName": "Candlenne",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 2,
+  "lineDuration": 8,
+  "pauseBetweenLines": 2,
+  "loop": true,
+  "textStyle": {
+    "wobbly": false,
+    "jittery": true,
+    "bouncy": true,
+    "pixelated": false
+  },
+  "pickupRequest": "…hehe, UMMm Can you take me toooo {destination}…!",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "YOU HAVE SUCH A WILD SIDE TO YOU HAHA!",
+      "OH!!",
+      "..."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "HI. I DIDN’T KNOW MIMES ARE HERE IN THIS PLACE-TOWN-I MEAN CITY. HAHA",
+    "Heyyyy… I think you’re kinda cute, do you wanna maybe- hang out?"
+  ],
+  "linesAtFavor25": [
+    "OHH, DO YOU WANNA HANG OUT\n MAYBE- NO? THATS OKAY.",
+    "I LIKE HANGING OUT WITH YOU HERE"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "OMG!!! YOU’RE THE NEW MIMES COMING AROUND HERE\n I REALLY THINK MIMES ARE SOOOOO- CUTE, THEY REALLY ARE HAHA.",
+      "I’m reading a BOOK! It has a nice Clown and mime romance.\n It’s sooooo just- good! You know??"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "I love seeing you around here, its so nice talking to you every time… HAHA..",
+      "I UM- REALLY LIKE WATCHING THE SUNRISE HERE. ITS SO PRETTY"
+    ]
+  }
+}

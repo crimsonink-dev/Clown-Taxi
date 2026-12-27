@@ -1,0 +1,51 @@
+{
+  "npcDisplayName": "Present",
+  "facePlayerWhileTalking": true,
+  "repeatLastTierIfEmpty": true,
+  "startDelay": 3,
+  "lineDuration": 6,
+  "pauseBetweenLines": 3,
+  "loop": false,
+  "textStyle": {
+    "wobbly": true,
+    "jittery": false,
+    "bouncy": false,
+    "pixelated": false
+  },
+  "pickupRequest": "…Um… My mom needs over at {destination}… Sorry…",
+  "accidentComments": {
+    "enabled": true,
+    "lines": [
+      "…EEK!…",
+      "…AAA!!…",
+      "..."
+    ],
+    "duration": 6,
+    "cooldown": 2,
+    "minimumImpactSpeed": 2
+  },
+  "lines": [
+    "…My mom says mimes are unimaginative…",
+    "…hi…"
+  ],
+  "linesAtFavor25": [
+    "…My mom said I can’t eat BBQ cause it sounds too alike to B&W…\n…That’s stupid…",
+    "…Thanks for driving me around…"
+  ],
+  "defaultDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "…hi…",
+      "…"
+    ]
+  },
+  "friendlyDialogue": {
+    "normalInteraction": true,
+    "delivery": false,
+    "lines": [
+      "…My mom really thinks mimes can’t have friends cause they can’t talk…",
+      "…Sorry…"
+    ]
+  }
+}

@@ -80504,7 +80504,7 @@ GameObject:
   - component: {fileID: 948949998}
   - component: {fileID: 99100008}
   m_Layer: 0
-  m_Name: Clown NPC 09 - Engi Clown
+  m_Name: Clown NPC 09 - Little Clown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -110858,7 +110858,7 @@ GameObject:
   - component: {fileID: 90000011}
   - component: {fileID: 99100012}
   m_Layer: 0
-  m_Name: Clown NPC 13 - Grey Cylinder
+  m_Name: Clown NPC 13 - Engi Clown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
