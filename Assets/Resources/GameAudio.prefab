@@ -70,6 +70,13 @@ MonoBehaviour:
     volume: 0.4
   - clip: {fileID: 8300000, guid: 7cb63c82970298042ad06414d9b5ab06, type: 3}
     volume: 0.48
+  honks:
+  - clip: {fileID: 8300000, guid: a29227299f57c1c47895bb3d6d3cc80b, type: 3}
+    volume: 0.8
+  - clip: {fileID: 8300000, guid: 76ecbee8de7f00b4ea92c4e3faf671e7, type: 3}
+    volume: 0.45
+  - clip: {fileID: 8300000, guid: 8a4d5585657b0e145849c42d16a28a7d, type: 3}
+    volume: 0.5
   talkSecondsPerLetter: 0.06
   button:
     clip: {fileID: 8300000, guid: d96a5ca5d3f763d4b850ab3201ecaf83, type: 3}

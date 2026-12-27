@@ -32,6 +32,8 @@ namespace ClownTaxi.Runtime
         [Header("Talking")]
         [Tooltip("One is picked at random when a passenger gets in or an NPC says a line.")]
         [SerializeField] private Sound[] voices;
+        [Tooltip("Played before the voice when a clown starts talking.")]
+        [SerializeField] private Sound[] honks;
         [SerializeField, Min(0f)] private float talkSecondsPerLetter = 0.06f;
 
         [Header("Effects")]
@@ -133,19 +135,27 @@ namespace ClownTaxi.Runtime
 
         private void PlayButton() => buttonPressed = true;
 
-        private void Talk(string line)
+        private void Talk(string line, bool starting)
         {
             int letters = 0;
             foreach (char character in line)
                 if (char.IsLetter(character))
                     letters++;
+            float delay = 0f;
+            if (starting && honks != null && honks.Length > 0)
+            {
+                Sound honk = honks[Random.Range(0, honks.Length)];
+                Play(honk);
+                if (honk.clip != null)
+                    delay = honk.clip.length * 0.8f;
+            }
             if (letters == 0 || voices == null || voices.Length == 0)
                 return;
             Sound sound = voices[Random.Range(0, voices.Length)];
             voice.clip = sound.clip;
             voice.volume = sound.volume;
-            voice.Play();
-            voiceEndTime = Time.unscaledTime + Mathf.Clamp(letters * talkSecondsPerLetter, 0.6f, 5f);
+            voice.PlayDelayed(delay);
+            voiceEndTime = Time.unscaledTime + delay + Mathf.Clamp(letters * talkSecondsPerLetter, 0.6f, 5f);
         }
 
         private void UpdateVoice()
@@ -199,10 +209,10 @@ namespace ClownTaxi.Runtime
             if (taxi != null && taxi.IsOccupied != wasOccupied && !DayNightSystem.IsResting)
                 Play(door);
             if (taxi != null && taxi.HasPassenger && !hadPassenger)
-                Talk("Take me to the destination please");
+                Talk("Take me to the destination please", true);
             string line = SpokenLine;
             if (!string.IsNullOrEmpty(line) && line != lastSpokenLine)
-                Talk(line);
+                Talk(line, string.IsNullOrEmpty(lastSpokenLine));
             else if (string.IsNullOrEmpty(line) && !string.IsNullOrEmpty(lastSpokenLine))
                 voiceEndTime = 0f;
             if (HasDeliveryNotice && !hadNotice)
