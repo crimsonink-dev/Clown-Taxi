@@ -12,7 +12,7 @@
     "bouncy": false,
     "pixelated": false
   },
-  "pickupRequest": "…Um… My mom needs over at {destination}… Sorry…",
+  "pickupRequest": "…Um… My mom needs me over at {destination}… Sorry…",
   "accidentComments": {
     "enabled": true,
     "lines": [
